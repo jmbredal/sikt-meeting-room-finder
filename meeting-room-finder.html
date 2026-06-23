@@ -51,27 +51,19 @@
       flex-direction: column;
     }
 
-    /* ---- Header / search ---- */
-    header.app-banner {
-      background: #f8fafc;
+    /* ---- Sidebar header (title + search) ---- */
+    .sidebar-head {
+      padding: 0.85rem 0.75rem 0.6rem;
       border-bottom: 1px solid var(--divider);
-      padding: 0.6rem 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
     }
 
-    header.app-banner h1 {
-      font-size: 1.15rem;
-      margin: 0;
-      white-space: nowrap;
+    .sidebar-head h1 {
+      font-size: 1.2rem;
+      margin: 0 0 0.6rem;
     }
 
     .search {
       position: relative;
-      flex: 1 1 240px;
-      max-width: 420px;
     }
 
     .search label {
@@ -139,11 +131,19 @@
       min-height: 0;
     }
 
-    /* ---- Sidebar room list ---- */
-    nav.rooms {
-      flex: 0 0 260px;
+    /* ---- Left column ---- */
+    .sidebar {
+      flex: 0 0 290px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
       background: var(--sidebar-bg);
       border-right: 1px solid var(--divider);
+    }
+
+    /* ---- Room list (fills remaining column height, scrolls) ---- */
+    nav.rooms {
+      flex: 1 1 auto;
       overflow-y: auto;
       padding: 0.75rem;
     }
@@ -327,12 +327,11 @@
       background: var(--hover-bg);
     }
 
-    figcaption.map-caption {
-      padding: 0.4rem 0.75rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: #f8fafc;
-      border-top: 1px solid var(--divider);
+    /* ---- Map area (right side) ---- */
+    .map-main {
+      flex: 1 1 auto;
+      display: flex;
+      min-width: 0;
     }
 
     /* ---- Edit-mode panel ---- */
@@ -429,9 +428,9 @@
         flex-direction: column;
       }
 
-      nav.rooms {
+      .sidebar {
         flex: 0 0 auto;
-        max-height: 35vh;
+        max-height: 45vh;
         border-right: none;
         border-bottom: 1px solid var(--divider);
       }
@@ -441,21 +440,6 @@
 
 <body>
   <!-- banner landmark -->
-  <header class="app-banner">
-    <h1>Meeting Room Finder</h1>
-
-    <!-- Search combobox (APG combobox-with-listbox pattern) -->
-    <div class="search">
-      <label for="room-search" id="room-search-label">
-        Search rooms
-        <span class="hint">— type a room name, then press Enter</span>
-      </label>
-      <input id="room-search" type="text" role="combobox" aria-expanded="false" aria-controls="search-listbox"
-        aria-autocomplete="list" aria-describedby="room-search-label" autocomplete="off" spellcheck="false">
-      <ul id="search-listbox" class="listbox" role="listbox" aria-label="Matching rooms" hidden></ul>
-    </div>
-  </header>
-
   <!-- Edit / calibration panel (only shown when URL ends with #edit) -->
   <section class="edit-panel" id="edit-panel" aria-label="Calibration mode" hidden>
     <h2>Calibration mode</h2>
@@ -475,14 +459,32 @@
   </section>
 
   <div class="layout">
-    <!-- navigation landmark: the clickable list of all rooms -->
-    <nav class="rooms" aria-label="All meeting rooms">
-      <h2 id="room-list-heading">All rooms</h2>
-      <ul id="room-list" aria-labelledby="room-list-heading"></ul>
-    </nav>
+    <!-- Left column: title, search, room list -->
+    <div class="sidebar">
+      <header class="sidebar-head">
+        <h1>Meeting Room Finder</h1>
+
+        <!-- Search combobox (APG combobox-with-listbox pattern) -->
+        <div class="search">
+          <label for="room-search" id="room-search-label">
+            Search rooms
+            <span class="hint">— type a name, then press Enter</span>
+          </label>
+          <input id="room-search" type="text" role="combobox" aria-expanded="false" aria-controls="search-listbox"
+            aria-autocomplete="list" aria-describedby="room-search-label" autocomplete="off" spellcheck="false">
+          <ul id="search-listbox" class="listbox" role="listbox" aria-label="Matching rooms" hidden></ul>
+        </div>
+      </header>
+
+      <!-- navigation landmark: the clickable list of all rooms -->
+      <nav class="rooms" aria-label="All meeting rooms">
+        <h2 id="room-list-heading">All rooms</h2>
+        <ul id="room-list" aria-labelledby="room-list-heading"></ul>
+      </nav>
+    </div>
 
     <!-- main landmark: the map -->
-    <main class="map-figure-wrap" style="flex:1 1 auto; display:flex; min-width:0;">
+    <main class="map-main">
       <figure class="map-figure">
         <div class="map-viewport" id="viewport" tabindex="0" role="application"
           aria-label="Floor map. Drag to pan, scroll to zoom. Use arrow keys to pan and plus or minus to zoom. Select a room from the list or search to jump to it.">
@@ -497,8 +499,8 @@
             <button type="button" id="reset-view" aria-label="Reset view to fit the whole map">&#x2922;</button>
           </div>
         </div>
-        <figcaption class="map-caption" id="map-caption">
-          Floor map of the meeting rooms. The room list on the left names every room shown on the map;
+        <figcaption class="visually-hidden" id="map-caption">
+          Floor map of the meeting rooms. The room list names every room shown on the map;
           selecting a room pans and zooms the map to its location.
         </figcaption>
       </figure>
