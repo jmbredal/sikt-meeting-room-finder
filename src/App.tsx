@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Heading1, Heading2, Paragraph, ScreenReaderOnly } from "@sikt/sds-core";
 import { Button } from "@sikt/sds-button";
-import { Combobox } from "@sikt/sds-combobox";
-import type { ComboboxItem } from "@sikt/sds-combobox";
 import { AddIcon, SubtractIcon, ExpandShowIcon, ExportIcon, CopyIcon } from "@sikt/sds-icons";
 import { MapEngine } from "./map-engine";
 import { ROOMS, type Room } from "./rooms";
@@ -92,15 +90,6 @@ export default function App() {
     [rooms],
   );
 
-  const options = useMemo(
-    () => sorted.map(({ room, index }) => ({ label: room.name, value: String(index) })),
-    [sorted],
-  );
-
-  const onSelectedChange = (value: ComboboxItem | null) => {
-    if (value && typeof value.value === "string") panTo(Number(value.value));
-  };
-
   const handleExport = () => {
     const body = rooms.map((r) => `  { name: ${JSON.stringify(r.name)}, x: ${r.x}, y: ${r.y} },`).join("\n");
     setExportText(`export const ROOMS: Room[] = [\n${body}\n];`);
@@ -123,15 +112,6 @@ export default function App() {
           <Heading1 variant="application" size="m">
             Meeting Room Finder
           </Heading1>
-          <div className="search">
-            <Combobox
-              label="Search rooms"
-              helpText="Type a name, then choose from the list"
-              lang="nb"
-              options={options}
-              onSelectedChange={onSelectedChange as (value: ComboboxItem | null) => void}
-            />
-          </div>
         </header>
 
         {EDIT_MODE && (

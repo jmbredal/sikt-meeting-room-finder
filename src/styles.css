@@ -1,9 +1,7 @@
 /* SDS stylesheets (must precede all other rules). */
 @import "@sikt/sds-core/dist/index.css";
 @import "@sikt/sds-button/dist/index.css";
-@import "@sikt/sds-form/dist/index.css";
 @import "@sikt/sds-icons/dist/index.css";
-@import "@sikt/sds-combobox/dist/index.css";
 /* Self-hosted Haffer brand font (overrides sds-core's remote @font-face so the
    single file is on-brand even offline). */
 @import "./fonts.css";

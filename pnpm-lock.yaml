@@ -11,15 +11,9 @@ importers:
       '@sikt/sds-button':
         specifier: ^4.6.1
         version: 4.6.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@sikt/sds-combobox':
-        specifier: ^5.3.0
-        version: 5.3.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@sikt/sds-core':
         specifier: ^5.3.0
         version: 5.3.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@sikt/sds-form':
-        specifier: ^4.1.1
-        version: 4.1.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@sikt/sds-icons':
         specifier: ^4.2.0
         version: 4.2.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -446,26 +440,8 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@sikt/sds-combobox@5.3.0':
-    resolution: {integrity: sha512-cqitA/qhrfcbuL+McA1BrGzoatpajB61vTwD6EzoLmKEQZ8n873JQ277CTz/wx/NZkElVZBL7dT0rmU3YWYlwg==}
-    peerDependencies:
-      '@types/react': ^18.0.0 || ^19.0.0
-      '@types/react-dom': ^18.0.0 || ^19.0.0
-      clsx: ^2.1.0
-      react: ^18.0.0 || ^19.0.0
-      react-dom: ^18.0.0 || ^19.0.0
-
   '@sikt/sds-core@5.3.0':
     resolution: {integrity: sha512-b5XRdCc/c2bLqnsYaxnmylX8uR3QucXY9bmOSlZpknIkW/1rg549HU9DMHq8HTKQLoCY68HqhsetGN/bDsXpgg==}
-    peerDependencies:
-      '@types/react': ^18.0.0 || ^19.0.0
-      '@types/react-dom': ^18.0.0 || ^19.0.0
-      clsx: ^2.1.0
-      react: ^18.0.0 || ^19.0.0
-      react-dom: ^18.0.0 || ^19.0.0
-
-  '@sikt/sds-form@4.1.1':
-    resolution: {integrity: sha512-fxZJQmeG5osKrirG9YCgHpXBYKn3WvDbSax5moGXTAa8OEAi9Jri88xSweUjPQDjq5HlrXWdBjCfKvr1tZqAnQ==}
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
       '@types/react-dom': ^18.0.0 || ^19.0.0
@@ -510,12 +486,6 @@ packages:
 
   '@types/react@18.3.31':
     resolution: {integrity: sha512-vfEqpXTvwT91yhmwdfouStN2hSKwTvyRs8qpLfADyrq/kxDw0hZM7Wk9Ug1FELj8hIby+S/+kQCSRFF32nv2Qw==}
-
-  '@u-elements/u-combobox@2.0.5':
-    resolution: {integrity: sha512-MTvfd9Nl5sR4jHMaAWogTvi6xrpUhhI4wv5NdpkNasfJgPaY8Y9/shR6Q01LrMCZcHZDY8/UYd1d5obus3Ekzw==}
-
-  '@u-elements/u-datalist@2.0.1':
-    resolution: {integrity: sha512-xfbSiTZApvbqCt6W3LUtoyAArxOYq17Em9mYyjStiq5/XpshTVsN1JkqSqo+OjVOwDieggyAQsRwgloZgtHB7Q==}
 
   '@vitejs/plugin-react@4.7.0':
     resolution: {integrity: sha512-gUu9hwfWvvEDBBmgtAowQCojwZmJ5mcLn3aufeCsitijs3+f2NsrPtlAWIR6OPiqljl96GVCUbLe0HyqIpVaoA==}
@@ -1029,19 +999,6 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  '@sikt/sds-combobox@5.3.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
-    dependencies:
-      '@sikt/sds-core': 5.3.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@sikt/sds-form': 4.1.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@sikt/sds-icons': 4.2.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@types/react': 18.3.31
-      '@types/react-dom': 18.3.7(@types/react@18.3.31)
-      '@u-elements/u-combobox': 2.0.5
-      '@u-elements/u-datalist': 2.0.1
-      clsx: 2.1.1
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-
   '@sikt/sds-core@5.3.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@radix-ui/react-slot': 1.3.0(@types/react@18.3.31)(react@18.3.1)
@@ -1052,15 +1009,6 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       sanitize.css: 13.0.0
-
-  '@sikt/sds-form@4.1.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
-    dependencies:
-      '@sikt/sds-core': 5.3.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@types/react': 18.3.31
-      '@types/react-dom': 18.3.7(@types/react@18.3.31)
-      clsx: 2.1.1
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
 
   '@sikt/sds-icons@4.2.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(clsx@2.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
@@ -1106,10 +1054,6 @@ snapshots:
     dependencies:
       '@types/prop-types': 15.7.15
       csstype: 3.2.3
-
-  '@u-elements/u-combobox@2.0.5': {}
-
-  '@u-elements/u-datalist@2.0.1': {}
 
   '@vitejs/plugin-react@4.7.0(vite@5.4.21)':
     dependencies:
