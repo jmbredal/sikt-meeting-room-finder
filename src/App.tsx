@@ -15,13 +15,14 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import mapSrc from "../floor-map.png";
 import { MapEngine } from "./map-engine";
-import { ROOMS, type Room } from "./rooms";
+import { ROOMS, type Room, type RoomGroup } from "./rooms";
 
 const EDIT_MODE = window.location.hash.toLowerCase() === "#edit";
 
 export default function App() {
 	const [rooms, setRooms] = useState<Room[]>(ROOMS);
 	const [activeIndex, setActiveIndex] = useState(-1);
+	const [activeGroup, setActiveGroup] = useState<RoomGroup>("room");
 	const [live, setLive] = useState("");
 	const [exportText, setExportText] = useState<string | null>(null);
 
@@ -31,9 +32,11 @@ export default function App() {
 	const imgRef = useRef<HTMLImageElement>(null);
 	const engineRef = useRef<MapEngine | null>(null);
 
-	// Keep a live ref so engine callbacks (created once) read current rooms.
+	// Keep live refs so engine callbacks (created once) read current values.
 	const roomsRef = useRef(rooms);
 	roomsRef.current = rooms;
+	const activeGroupRef = useRef(activeGroup);
+	activeGroupRef.current = activeGroup;
 
 	// Create the engine once.
 	useEffect(() => {
@@ -57,11 +60,13 @@ export default function App() {
 					if (r) setLive(`Viser ${r.name} på kartet.`);
 				},
 				onMapClick: (nx, ny) => {
-					const name = window.prompt("Romnavn for dette stedet:");
+					const group = activeGroupRef.current;
+					const label = group === "team" ? "Teamnavn" : "Romnavn";
+					const name = window.prompt(`${label} for dette stedet:`);
 					if (!name) return;
 					setRooms((prev) => [
 						...prev,
-						{ name: name.trim(), x: +nx.toFixed(4), y: +ny.toFixed(4) },
+						{ name: name.trim(), group, x: +nx.toFixed(4), y: +ny.toFixed(4) },
 					]);
 				},
 				onRoomMoved: (i, x, y) => {
@@ -74,6 +79,15 @@ export default function App() {
 					if (r && window.confirm(`Slette «${r.name}»?`)) {
 						setRooms((prev) => prev.filter((_, idx) => idx !== i));
 					}
+				},
+				onRoomRegrouped: (i) => {
+					setRooms((prev) =>
+						prev.map((r, idx) =>
+							idx === i
+								? { ...r, group: r.group === "team" ? "room" : "team" }
+								: r,
+						),
+					);
 				},
 			},
 		);
@@ -102,21 +116,24 @@ export default function App() {
 
 	const panTo = (index: number) => engineRef.current?.panToRoom(index);
 
-	// Alphabetical view of rooms, keeping original indices for the engine.
-	const sorted = useMemo(
-		() =>
-			rooms
-				.map((room, index) => ({ room, index }))
-				.sort((a, b) =>
-					a.room.name.localeCompare(b.room.name, "nb", { sensitivity: "base" }),
-				),
-		[rooms],
-	);
+	// Alphabetical view per group, keeping original indices for the engine.
+	const grouped = useMemo(() => {
+		const sortByName = (entries: { room: Room; index: number }[]) =>
+			[...entries].sort((a, b) =>
+				a.room.name.localeCompare(b.room.name, "nb", { sensitivity: "base" }),
+			);
+		const withIndex = rooms.map((room, index) => ({ room, index }));
+		return {
+			room: sortByName(withIndex.filter((e) => e.room.group === "room")),
+			team: sortByName(withIndex.filter((e) => e.room.group === "team")),
+		};
+	}, [rooms]);
 
 	const handleExport = () => {
 		const body = rooms
 			.map(
-				(r) => `  { name: ${JSON.stringify(r.name)}, x: ${r.x}, y: ${r.y} },`,
+				(r) =>
+					`  { name: ${JSON.stringify(r.name)}, group: ${JSON.stringify(r.group)}, x: ${r.x}, y: ${r.y} },`,
 			)
 			.join("\n");
 		setExportText(`export const ROOMS: Room[] = [\n${body}\n];`);
@@ -147,12 +164,31 @@ export default function App() {
 							Kalibreringsmodus
 						</Heading2>
 						<Paragraph size="s">
-							Klikk et sted på kartet for å legge til et rom, og skriv inn
-							navnet. Dra en markør for å flytte den. Shift-klikk en markør for
-							å slette den.
+							Velg gruppe nedenfor, og klikk et sted på kartet for å legge til
+							en markør og skrive inn navnet. Dra en markør for å flytte den.
+							Alt-klikk en markør for å bytte gruppe. Shift-klikk for å slette.
 						</Paragraph>
+						<div className="group-toggle" role="group" aria-label="Aktiv gruppe">
+							<Button
+								variant={activeGroup === "room" ? "strong" : "subtle"}
+								size="small"
+								aria-pressed={activeGroup === "room"}
+								onClick={() => setActiveGroup("room")}
+							>
+								Møterom
+							</Button>
+							<Button
+								variant={activeGroup === "team" ? "strong" : "subtle"}
+								size="small"
+								aria-pressed={activeGroup === "team"}
+								onClick={() => setActiveGroup("team")}
+							>
+								Team
+							</Button>
+						</div>
 						<Paragraph size="s" color="secondary">
-							{rooms.length} rom definert.
+							{grouped.room.length} møterom og {grouped.team.length} team
+							definert.
 						</Paragraph>
 						<Button
 							variant="subtle"
@@ -189,24 +225,48 @@ export default function App() {
 					</section>
 				)}
 
-				<nav className="rooms" aria-label="Alle møterom">
-					<Heading2 variant="application" size="xs">
-						Rom
-					</Heading2>
-					<ul className="room-list">
-						{sorted.map(({ room, index }) => (
-							<li key={index}>
-								<Button
-									className="room-button"
-									variant={activeIndex === index ? "strong" : "subtle"}
-									aria-current={activeIndex === index ? "true" : undefined}
-									onClick={() => panTo(index)}
-								>
-									{room.name}
-								</Button>
-							</li>
-						))}
-					</ul>
+				<nav className="rooms" aria-label="Alle markører">
+					{(
+						[
+							{ group: "room", label: "Møterom", empty: "Ingen møterom definert ennå." },
+							{ group: "team", label: "Team", empty: "Ingen team definert ennå." },
+						] as const
+					).map(({ group, label, empty }) => (
+						<section
+							key={group}
+							className="room-section"
+							aria-label={label}
+						>
+							<Heading2 variant="application" size="xs">
+								<span
+									className={`legend-dot legend-dot--${group}`}
+									aria-hidden="true"
+								/>
+								{label}
+							</Heading2>
+							{grouped[group].length === 0 ? (
+								<Paragraph size="s" color="secondary">
+									{empty}
+								</Paragraph>
+							) : (
+								<ul className="room-list">
+									{grouped[group].map(({ room, index }) => (
+										<li key={index}>
+											<Button
+												className="room-button"
+												size="small"
+												variant={activeIndex === index ? "strong" : "subtle"}
+												aria-current={activeIndex === index ? "true" : undefined}
+												onClick={() => panTo(index)}
+											>
+												{room.name}
+											</Button>
+										</li>
+									))}
+								</ul>
+							)}
+						</section>
+					))}
 				</nav>
 
 				<footer className="sidebar-footer">

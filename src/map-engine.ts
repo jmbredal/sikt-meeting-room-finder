@@ -9,6 +9,8 @@ export interface MapEngineCallbacks {
   onRoomMoved?: (index: number, x: number, y: number) => void;
   /** Edit mode: a marker was shift-clicked to delete. */
   onRoomDeleted?: (index: number) => void;
+  /** Edit mode: a marker was alt-clicked to switch its group. */
+  onRoomRegrouped?: (index: number) => void;
 }
 
 const MIN_SCALE_FACTOR = 0.8; // relative to fit scale
@@ -175,6 +177,7 @@ export class MapEngine {
     this.rooms.forEach((room, i) => {
       const el = document.createElement("div");
       el.className = "marker";
+      el.classList.add(room.group === "team" ? "marker--team" : "marker--room");
       el.dataset.index = String(i);
       const label = document.createElement("span");
       label.className = "marker__label";
@@ -362,6 +365,10 @@ export class MapEngine {
     const i = Number(el.dataset.index);
     if (e.shiftKey) {
       this.cb.onRoomDeleted?.(i);
+      return;
+    }
+    if (e.altKey) {
+      this.cb.onRoomRegrouped?.(i);
       return;
     }
     this.markerDrag = { index: i, el };

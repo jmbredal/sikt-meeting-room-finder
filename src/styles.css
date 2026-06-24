@@ -59,8 +59,30 @@ body {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: var(--sds-space-gap-tiny);
+  gap: var(--sds-space-gap-medium);
   padding: var(--sds-space-padding-medium);
+}
+
+.room-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-gap-tiny);
+}
+
+/* Color-swatch in each section heading; doubles as the marker legend. */
+.legend-dot {
+  display: inline-block;
+  width: var(--sds-base-size-xs);
+  height: var(--sds-base-size-xs);
+  margin-right: var(--sds-base-size-xxs);
+  border-radius: 50%;
+  vertical-align: baseline;
+}
+.legend-dot--room {
+  background: var(--sds-color-brand-primary-strong);
+}
+.legend-dot--team {
+  background: var(--sds-color-support-success-strong);
 }
 
 .room-list {
@@ -86,6 +108,15 @@ body {
   padding: var(--sds-space-padding-medium);
   background: var(--sds-color-layout-background-warning);
   border-bottom: var(--sds-space-border-weight-thin) solid var(--sds-color-layout-divider-subtle);
+}
+
+/* Active-group selector: two buttons sharing the row, the active one strong. */
+.group-toggle {
+  display: flex;
+  gap: var(--sds-space-gap-minimal);
+}
+.group-toggle > * {
+  flex: 1 1 0;
 }
 
 .export-region {
@@ -170,6 +201,14 @@ body {
   height: var(--sds-base-size-m1);
   transform: translate(-50%, -100%);
   pointer-events: none;
+  /* Per-group palette; overridden by .marker--team. Defaults = meeting rooms. */
+  --marker-color: var(--sds-color-brand-primary-strong);
+  --marker-accent: var(--sds-color-brand-accent-strong);
+}
+
+.marker--team {
+  --marker-color: var(--sds-color-support-success-strong);
+  --marker-accent: var(--sds-color-support-success-strong);
 }
 
 .marker__pin {
@@ -177,12 +216,12 @@ body {
   width: var(--sds-base-size-s1);
   height: var(--sds-base-size-s1);
   margin: var(--sds-base-size-xxxs) auto 0;
-  background: var(--sds-color-brand-primary-strong);
+  background: var(--marker-color);
   border: var(--sds-space-border-weight-regular) solid var(--sds-color-text-on-strong);
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
   /* White border + dark ring keep the pin legible on any map colour. */
-  box-shadow: 0 0 0 var(--sds-space-border-weight-thin) var(--sds-color-brand-accent-strong);
+  box-shadow: 0 0 0 var(--sds-space-border-weight-thin) var(--marker-accent);
 }
 
 .marker__label {
@@ -196,7 +235,7 @@ body {
   font-size: var(--sds-typography-fontsize-100);
   font-weight: var(--sds-typography-fontweight-semibold);
   color: var(--sds-color-text-on-strong);
-  background: var(--sds-color-brand-accent-strong);
+  background: var(--marker-accent);
   border-radius: var(--sds-space-border-radius-minimal);
   opacity: 0;
   transition: opacity 0.15s ease;
@@ -218,15 +257,15 @@ body {
 
 @keyframes marker-pulse {
   0% {
-    box-shadow: 0 0 0 var(--sds-space-border-weight-thin) var(--sds-color-brand-accent-strong),
-      0 0 0 0 var(--sds-color-brand-primary-strong);
+    box-shadow: 0 0 0 var(--sds-space-border-weight-thin) var(--marker-accent),
+      0 0 0 0 var(--marker-color);
   }
   70% {
-    box-shadow: 0 0 0 var(--sds-space-border-weight-thin) var(--sds-color-brand-accent-strong),
+    box-shadow: 0 0 0 var(--sds-space-border-weight-thin) var(--marker-accent),
       0 0 0 var(--sds-base-size-s1) transparent;
   }
   100% {
-    box-shadow: 0 0 0 var(--sds-space-border-weight-thin) var(--sds-color-brand-accent-strong),
+    box-shadow: 0 0 0 var(--sds-space-border-weight-thin) var(--marker-accent),
       0 0 0 0 transparent;
   }
 }
