@@ -33,9 +33,9 @@ Opening the app with the URL hash `#edit` (`EDIT_MODE` in `App.tsx`) enables cal
 
 ## Build & deploy specifics
 
-- `vite.config.ts` is a plain React build — assets are hashed and emitted separately (image, fonts, JS, CSS) so the CDN caches them independently of the HTML entry.
+- `vite.config.ts` is a plain React build — assets are hashed and emitted separately (image, JS, CSS) so the CDN caches them independently of the HTML entry. The brand font is fetched from static.sikt.no, not bundled.
 - `netlify.toml` sets `command = pnpm run build`, `publish = dist`, and a long-lived immutable `Cache-Control` for `/assets/*` (safe because filenames are content-hashed). Netlify auto-detects pnpm from `pnpm-lock.yaml`.
-- `src/fonts.css` self-hosts the Haffer brand font, overriding `@sikt/sds-core`'s remote `@font-face` (which loads from static.sikt.no) so the app is on-brand without that dependency.
+- The Haffer brand font is loaded by `@sikt/sds-core`'s own `@font-face` rules from `static.sikt.no` — there's no local font copy or override.
 - The UI is locked to `color-scheme: light` (in `styles.css`) because the floor map is a light image.
 
 ## UI components

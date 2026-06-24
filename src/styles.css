@@ -2,9 +2,8 @@
 @import "@sikt/sds-core/dist/index.css";
 @import "@sikt/sds-button/dist/index.css";
 @import "@sikt/sds-icons/dist/index.css";
-/* Self-hosted Haffer brand font (overrides sds-core's remote @font-face so the
-   single file is on-brand even offline). */
-@import "./fonts.css";
+/* The Haffer brand font is loaded by sds-core's own @font-face rules from
+   static.sikt.no — no local override needed. */
 
 /* The floor map is a light-mode image; keep the UI in light mode so brand
    tokens (which use light-dark()) stay consistent with it. */
