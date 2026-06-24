@@ -38,10 +38,10 @@ export default function App() {
         onActivate: (i) => {
           setActiveIndex(i);
           const r = roomsRef.current[i];
-          if (r) setLive(`Showing ${r.name} on the map.`);
+          if (r) setLive(`Viser ${r.name} på kartet.`);
         },
         onMapClick: (nx, ny) => {
-          const name = window.prompt("Room name for this location:");
+          const name = window.prompt("Romnavn for dette stedet:");
           if (!name) return;
           setRooms((prev) => [...prev, { name: name.trim(), x: +nx.toFixed(4), y: +ny.toFixed(4) }]);
         },
@@ -50,7 +50,7 @@ export default function App() {
         },
         onRoomDeleted: (i) => {
           const r = roomsRef.current[i];
-          if (r && window.confirm(`Delete "${r.name}"?`)) {
+          if (r && window.confirm(`Slette «${r.name}»?`)) {
             setRooms((prev) => prev.filter((_, idx) => idx !== i));
           }
         },
@@ -99,9 +99,9 @@ export default function App() {
     if (!exportText) return;
     try {
       await navigator.clipboard.writeText(exportText);
-      setLive("Room data copied to clipboard.");
+      setLive("Romdata kopiert til utklippstavlen.");
     } catch {
-      setLive("Copy failed — select the text and copy manually.");
+      setLive("Kopiering mislyktes – merk teksten og kopier manuelt.");
     }
   };
 
@@ -110,42 +110,42 @@ export default function App() {
       <div className="sidebar">
         <header className="sidebar-head">
           <Heading1 variant="application" size="m">
-            Meeting Room Finder
+            Møteromsfinner
           </Heading1>
         </header>
 
         {EDIT_MODE && (
-          <section className="edit-panel" aria-label="Calibration mode">
+          <section className="edit-panel" aria-label="Kalibreringsmodus">
             <Heading2 variant="application" size="xs">
-              Calibration mode
+              Kalibreringsmodus
             </Heading2>
             <Paragraph size="s">
-              Click a spot on the map to add a room, then type its name. Drag a marker to reposition
-              it. Shift-click a marker to delete it.
+              Klikk et sted på kartet for å legge til et rom, og skriv inn navnet. Dra en markør for
+              å flytte den. Shift-klikk en markør for å slette den.
             </Paragraph>
             <Paragraph size="s" color="secondary">
-              {rooms.length} room{rooms.length === 1 ? "" : "s"} defined.
+              {rooms.length} rom definert.
             </Paragraph>
             <Button variant="subtle" size="small" icon={<ExportIcon />} iconVariant="left" onClick={handleExport}>
-              Export room data
+              Eksporter romdata
             </Button>
             {exportText !== null && (
               <div className="export-region">
                 <label htmlFor="export-text" className="export-label">
-                  Copy this and replace the ROOMS array in src/rooms.ts, then run npm run build
+                  Kopier dette og erstatt ROOMS-arrayen i src/rooms.ts, og kjør deretter pnpm run build
                 </label>
                 <textarea id="export-text" className="export-text" readOnly value={exportText} />
                 <Button variant="subtle" size="small" icon={<CopyIcon />} iconVariant="left" onClick={handleCopy}>
-                  Copy to clipboard
+                  Kopier til utklippstavlen
                 </Button>
               </div>
             )}
           </section>
         )}
 
-        <nav className="rooms" aria-label="All meeting rooms">
+        <nav className="rooms" aria-label="Alle møterom">
           <Heading2 variant="application" size="xs">
-            All rooms
+            Alle rom
           </Heading2>
           <ul className="room-list">
             {sorted.map(({ room, index }) => (
@@ -171,22 +171,22 @@ export default function App() {
             ref={viewportRef}
             tabIndex={0}
             role="application"
-            aria-label="Floor map. Drag to pan, scroll to zoom. Use arrow keys to pan and plus or minus to zoom. Select a room from the list or search to jump to it."
+            aria-label="Plantegning. Dra for å panorere, rull for å zoome. Bruk piltastene for å panorere og pluss eller minus for å zoome. Velg et rom fra listen for å hoppe til det."
           >
             <div className="map-wrapper" ref={wrapperRef}>
               <img
                 ref={imgRef}
                 src={mapSrc}
-                alt="Office floor map showing the locations of all meeting rooms. Use the room list to locate a specific room."
+                alt="Plantegning av kontoret som viser plasseringen av alle møterom. Bruk romlisten for å finne et bestemt rom."
               />
             </div>
             <div className="marker-layer" ref={markerLayerRef} aria-hidden="true" />
             <div className="map-controls">
               <Button variant="subtle" iconVariant="only" icon={<AddIcon />} onClick={() => engineRef.current?.zoomBy(1.2)}>
-                Zoom in
+                Zoom inn
               </Button>
               <Button variant="subtle" iconVariant="only" icon={<SubtractIcon />} onClick={() => engineRef.current?.zoomBy(1 / 1.2)}>
-                Zoom out
+                Zoom ut
               </Button>
               <Button
                 variant="subtle"
@@ -194,16 +194,16 @@ export default function App() {
                 icon={<ExpandShowIcon />}
                 onClick={() => {
                   engineRef.current?.fit();
-                  setLive("View reset to fit the whole map.");
+                  setLive("Visning tilbakestilt til hele kartet.");
                 }}
               >
-                Reset view to fit the whole map
+                Tilbakestill visning til hele kartet
               </Button>
             </div>
           </div>
           <ScreenReaderOnly>
-            Floor map of the meeting rooms. The room list names every room shown on the map;
-            selecting a room pans and zooms the map to its location.
+            Plantegning av møterommene. Romlisten navngir alle rommene som vises på kartet; å velge
+            et rom panorerer og zoomer kartet til plasseringen.
           </ScreenReaderOnly>
         </figure>
       </main>
