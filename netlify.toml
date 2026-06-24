@@ -1,0 +1,11 @@
+[build]
+  # Netlify auto-detects pnpm from pnpm-lock.yaml (required — npm fails on the
+  # @sikt/sds-* workspace:* deps).
+  command = "pnpm run build"
+  publish = "dist"
+
+# Hashed assets are immutable — cache them aggressively.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

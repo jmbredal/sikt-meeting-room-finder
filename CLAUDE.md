@@ -4,16 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-"Romfinner" — an interactive floor-map for finding meeting rooms in the Sikt office. The UI is in Norwegian (Bokmål). The build produces a **single self-contained `meeting-room-finder.html`** with all JS, CSS, the floor-map image, and brand fonts inlined as base64 — so it can be opened/distributed as one file (this is the artifact `Møterom.app` launches).
+"Romfinner" — an interactive floor-map for finding meeting rooms in the Sikt office. The UI is in Norwegian (Bokmål). It's a static single-page app **deployed on Netlify**: `vite build` emits `dist/` (small HTML entry + hashed, independently cacheable JS/CSS/image/font assets), which Netlify serves from its CDN.
+
+> Historical note: this started as a single self-contained `meeting-room-finder.html` (everything inlined as base64 via `vite-plugin-singlefile`) for offline/drop-in use. That artifact and plugin were removed when the project moved to Netlify, since an uncacheable multi-MB HTML is the wrong shape for CDN hosting.
 
 ## Commands
 
 Use **pnpm**, not npm — npm fails on the `@sikt/sds-*` `workspace:*` dependencies.
 
 - `pnpm run dev` — Vite dev server
-- `pnpm run build` — build, then copy `dist/index.html` → `meeting-room-finder.html`
+- `pnpm run build` — `vite build` → `dist/` (what Netlify runs; see `netlify.toml`)
 - `pnpm run typecheck` — `tsc --noEmit`
-- `pnpm run preview` — preview the built bundle
+- `pnpm run preview` — serve the built `dist/` locally to sanity-check a production build
 
 There is no test suite. Linting/formatting is via Biome (`@biomejs/biome`), invoked manually (no config file; uses defaults). The codebase uses tab indentation in `.tsx` and 2-space in `.ts`/CSS — match the file you're editing.
 
@@ -29,9 +31,12 @@ The app deliberately splits **React (owns data)** from an **imperative engine (o
 
 Opening the app with the URL hash `#edit` (`EDIT_MODE` in `App.tsx`) enables calibration: click the map to add a room, drag markers to reposition, shift-click to delete. There is **no persistence** — edits live in React state only. The workflow is: calibrate in `#edit`, click "Eksporter romdata" to generate a `ROOMS` array, paste it into `src/rooms.ts`, then `pnpm run build`.
 
-## Build specifics
+## Build & deploy specifics
 
-`vite.config.ts` uses `vite-plugin-singlefile` with `assetsInlineLimit` set absurdly high so the multi-MB `floor-map.png` and the Haffer `.woff2` fonts are inlined. `src/fonts.css` self-hosts the Haffer brand font, overriding `@sikt/sds-core`'s remote `@font-face` so the single file is on-brand offline. The UI is locked to `color-scheme: light` (in `styles.css`) because the floor map is a light image.
+- `vite.config.ts` is a plain React build — assets are hashed and emitted separately (image, fonts, JS, CSS) so the CDN caches them independently of the HTML entry.
+- `netlify.toml` sets `command = pnpm run build`, `publish = dist`, and a long-lived immutable `Cache-Control` for `/assets/*` (safe because filenames are content-hashed). Netlify auto-detects pnpm from `pnpm-lock.yaml`.
+- `src/fonts.css` self-hosts the Haffer brand font, overriding `@sikt/sds-core`'s remote `@font-face` (which loads from static.sikt.no) so the app is on-brand without that dependency.
+- The UI is locked to `color-scheme: light` (in `styles.css`) because the floor map is a light image.
 
 ## UI components
 

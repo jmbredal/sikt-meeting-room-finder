@@ -1,9 +1,11 @@
 # Dependencies
 node_modules/
 
-# Build output (the single-file app is written to meeting-room-finder.html,
-# which we keep tracked as the distributable; the intermediate dist/ is not)
+# Build output (Netlify builds dist/ from source on deploy)
 dist/
+
+# Netlify CLI local state
+.netlify/
 
 # Logs
 *.log
