@@ -208,6 +208,12 @@ export default function App() {
 						))}
 					</ul>
 				</nav>
+
+				<footer className="sidebar-footer">
+					<Paragraph size="s" color="secondary">
+						© 2026 John-Magne Bredal
+					</Paragraph>
+				</footer>
 			</div>
 
 			<main className="map-main">

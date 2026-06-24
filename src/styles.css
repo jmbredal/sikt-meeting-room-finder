@@ -49,6 +49,11 @@ body {
   border-bottom: var(--sds-space-border-weight-thin) solid var(--sds-color-layout-divider-subtle);
 }
 
+.sidebar-footer {
+  padding: var(--sds-space-padding-medium);
+  border-top: var(--sds-space-border-weight-thin) solid var(--sds-color-layout-divider-subtle);
+}
+
 .rooms {
   flex: 1 1 auto;
   overflow-y: auto;
