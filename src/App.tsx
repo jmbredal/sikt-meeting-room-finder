@@ -137,7 +137,7 @@ export default function App() {
 			<div className="sidebar">
 				<header className="sidebar-head">
 					<Heading1 variant="application" size="m">
-						Møteromsfinner
+						Romfinner
 					</Heading1>
 				</header>
 
